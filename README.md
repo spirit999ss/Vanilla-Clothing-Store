@@ -231,6 +231,21 @@ Antes de utilizarlo en producción:
 - Incorporar paginación y filtros avanzados.
 - Optimizar imágenes y carga diferida.
 
+## Documentación
+
+La documentación técnica está disponible como un sitio Docusaurus dentro de `docs/`.
+
+```bash
+npm run docs:install
+npm run docs:start
+```
+
+Para generar la versión estática:
+
+```bash
+npm run docs:build
+```
+
 ## Licencia
 
 El backend declara la licencia `ISC` en `back-end/package.json`. Si el repositorio se publica públicamente, conviene documentar una licencia única para todo el proyecto.

@@ -1,0 +1,37 @@
+---
+sidebar_position: 7
+title: Datos y persistencia
+---
+
+# Datos y persistencia
+
+## Firestore
+
+Los productos se almacenan en la colección `products`. El backend obtiene documentos y construye los campos de respuesta, incluidas las URLs transformadas.
+
+Cada registro de imagen puede contener:
+
+- `publicId`
+- `version`
+- `format`
+- `alt`
+- `width`
+- `height`
+- `bytes`
+
+## localStorage
+
+El navegador conserva:
+
+- `cart` o contenido equivalente del carrito.
+- Favoritos.
+- Historial y estados de pedidos.
+- Usuario activo.
+- Cache temporal de productos.
+- Datos de pago simulados.
+
+Los valores son propios del navegador y no sustituyen una base de datos de usuarios o pedidos.
+
+## Cache de productos
+
+`products.js` utiliza una clave de productos y una marca de tiempo. Los datos almacenados se consideran validos durante un año.

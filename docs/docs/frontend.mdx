@@ -1,0 +1,32 @@
+---
+sidebar_position: 4
+title: Frontend
+---
+
+# Frontend
+
+El frontend no utiliza un framework de componentes. Renderiza HTML existente y contenido dinamico a partir de modulos JavaScript.
+
+## Carga del catalogo
+
+`loadProducts()` consulta la API publicada y clasifica los productos por género y categoría. Los resultados se almacenan en `localStorage` durante un año.
+
+```javascript
+const API_URL =
+  "https://vanilla-clothing-store-backend.vercel.app/api/products-with-images";
+```
+
+## Estado
+
+El estado se conserva en claves de `localStorage` para carrito, favoritos, pedidos, estados de pedidos y usuario activo.
+
+Antes de pruebas nuevas se pueden eliminar estos datos desde las herramientas de desarrollo del navegador.
+
+## Librerias
+
+- **Swiper**: slider de productos destacados.
+- **html2pdf.js**: generacion y descarga de facturas.
+
+## Responsividad
+
+El diseño usa CSS responsive para adaptar el catalogo y los componentes a móvil, tablet y escritorio.

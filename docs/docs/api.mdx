@@ -1,0 +1,49 @@
+---
+sidebar_position: 6
+title: API REST
+---
+
+# API REST
+
+Todas las respuestas son JSON excepto las rutas que indican texto plano.
+
+| Metodo | Ruta | Descripcion |
+| --- | --- | --- |
+| `GET` | `/` | Comprueba el estado del servidor. |
+| `GET` | `/api/products-with-images` | Devuelve productos de Firestore con URLs de Cloudinary. |
+| `GET` | `/api/check-firebase` | Consulta una muestra de productos de Firestore. |
+| `GET` | `/api/images` | Lista recursos disponibles en Cloudinary. |
+| `GET` | `/api/image-urls` | Devuelve URLs de imagen y metadatos en JSON. |
+| `GET` | `/api/image-urls-text` | Devuelve URLs como texto plano. |
+| `GET` | `/api/multiple-candidates` | Detecta productos con candidatos de imagen duplicados. |
+| `POST` | `/api/migrate-image-urls` | Migra referencias de imagenes a Firestore. |
+
+## Productos
+
+Ejemplo:
+
+```bash
+curl https://vanilla-clothing-store-backend.vercel.app/api/products-with-images
+```
+
+El producto incluye identificador, nombre, descripcion, genero, categoria, precio, stock y versiones de imagen.
+
+## Migracion
+
+La migracion funciona en modo simulacion a menos que se desactive `dryRun`:
+
+```bash
+curl -X POST "http://localhost:3000/api/migrate-image-urls?dryRun=true"
+```
+
+Para aplicar cambios:
+
+```bash
+curl -X POST "http://localhost:3000/api/migrate-image-urls?dryRun=false&removeImageUrl=true"
+```
+
+:::warning
+
+Ejecuta primero una simulacion y revisa el informe antes de modificar Firestore.
+
+:::

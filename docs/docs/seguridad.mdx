@@ -1,0 +1,23 @@
+---
+sidebar_position: 9
+title: Seguridad
+---
+
+# Consideraciones de seguridad
+
+## Alcance actual
+
+El proyecto simula usuarios, contraseñas, tarjetas y pagos. No implementa autenticacion real ni una pasarela de pago certificada.
+
+## Recomendaciones
+
+Antes de llevar el proyecto a produccion:
+
+- Implementa autenticacion segura con Firebase Authentication o un proveedor equivalente.
+- Mueve datos sensibles a un backend protegido.
+- Integra una pasarela de pago real.
+- Valida datos y permisos en el servidor.
+- Define una politica CORS específica.
+- Usa un administrador de secretos.
+- Añade logs, monitorizacion y pruebas automatizadas.
+- Restringe o elimina las rutas administrativas de migracion.

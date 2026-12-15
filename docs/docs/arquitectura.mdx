@@ -1,0 +1,39 @@
+---
+sidebar_position: 3
+title: Arquitectura
+---
+
+# Arquitectura
+
+El proyecto tiene una arquitectura de dos capas con estado local en el navegador.
+
+```text
+Navegador
+  |
+  |-- HTML y CSS
+  |-- Modulos JavaScript ES
+  |-- Estado y persistencia localStorage
+  |
+  +--> API Express
+         |
+         |-- Firebase Firestore
+         +-- Cloudinary
+```
+
+## Frontend
+
+La interfaz está organizada en modulos independientes:
+
+- `assets.js`: recursos de interfaz y textos alternativos.
+- `events.js`: eventos y acciones del usuario.
+- `main.js`: inicializacion de la aplicacion.
+- `products.js`: carga y clasificacion del catalogo.
+- `render.js`: renderizado dinamico del DOM.
+- `selectors.js`: referencias centralizadas a elementos HTML.
+- `state.js`: estado de usuario, carrito, favoritos y pedidos.
+- `storage.js`: lectura y escritura de `localStorage`.
+- `utils.js`: funciones reutilizables.
+
+## Backend
+
+`server.js` configura Express, CORS, Firebase Admin, Cloudinary y las rutas de consulta y migracion de imagenes.

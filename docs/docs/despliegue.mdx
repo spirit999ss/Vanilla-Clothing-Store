@@ -1,0 +1,34 @@
+---
+sidebar_position: 8
+title: Despliegue
+---
+
+# Despliegue
+
+El repositorio puede desplegar el frontend y el backend por separado.
+
+## Frontend
+
+El contenido de `front-end/` puede publicarse en Vercel, Netlify o GitHub Pages como sitio estático.
+
+La URL actual de la API esta escrita en `front-end/js/products.js`. Para cambiar de entorno, sustituye `API_URL`.
+
+## Backend
+
+El backend puede desplegarse en Vercel u otro servicio Node.js. Deben configurarse todas las variables de entorno, especialmente `FIREBASE_SERVICE_ACCOUNT` y las credenciales de Cloudinary.
+
+## CORS
+
+El servidor permite los orígenes locales configurados y el valor de `FRONTEND_URL`. Agrega el dominio publicado al desplegar el frontend.
+
+## Documentacion
+
+Compila Docusaurus:
+
+```bash
+cd docs
+npm install
+npm run build
+```
+
+El resultado se genera en `docs/build/`.

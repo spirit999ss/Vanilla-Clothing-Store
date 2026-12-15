@@ -1,0 +1,51 @@
+---
+sidebar_position: 2
+title: Instalacion
+---
+
+# Instalacion y ejecucion
+
+## Requisitos
+
+- Node.js 20 o superior.
+- npm.
+- Un navegador moderno.
+- Credenciales de Firebase para el backend.
+- Credenciales de Cloudinary.
+
+## Clonar y preparar
+
+```bash
+git clone https://github.com/spirit999ss/Vanilla-Clothing-Store.git
+cd Vanilla-Clothing-Store
+```
+
+## Iniciar el backend
+
+```bash
+cd back-end
+npm install
+npm start
+```
+
+El servidor escucha en el puerto `3000` por defecto.
+
+## Iniciar el frontend
+
+Desde `front-end`, sirve los archivos con un servidor HTTP:
+
+```bash
+npx serve . -l 5500
+```
+
+Abre `http://localhost:5500`.
+
+## Ejecutar esta documentacion
+
+```bash
+cd docs
+npm install
+npm start
+```
+
+La documentacion estará disponible en `http://localhost:3000/Vanilla-Clothing-Store/` y se recargará al modificar los archivos.
