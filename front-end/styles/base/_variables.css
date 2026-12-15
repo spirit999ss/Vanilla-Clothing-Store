@@ -1,0 +1,30 @@
+:root {
+--color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f5;
+  --color-bg-box: #f3e7d3;
+  --color-bg-box2: #999;
+  --color-bg-footer: #2c3e50;
+--btn-primary-bg: #7b68ee;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #2c3e50;
+  --btn-secondary-text: #ffffff;
+  --btn-accent-bg: #5042a3;
+  --btn-accent-text: #ffffff;
+--text-primary: #333333;
+  --text-secondary: #666666;
+  --text-accent: #e74c3c;
+  --text-input: #333333;
+--input-bg: #9149a5;
+  --input-border: #bdc3c7;
+  --input-border-focus: #3498db;
+  --input-placeholder: #95a5a6;
+--color-border: 1px solid #673f8f;
+  --shadow-base: rgba(44, 62, 80, 0.2);
+--hover-accent: #27bd60;
+  --active-accent: #27ae60;
+  --hover-btn-primary: #02642e;
+  --hover-btn-secondary: #34495e;
+--transition-out:
+    opacity 0.4s ease-out, visibility 0.4s ease-out, z-index 0s linear 0.4s;
+  --transition-in: opacity 0.6s ease-out, visibility 0.6s ease-out;
+}

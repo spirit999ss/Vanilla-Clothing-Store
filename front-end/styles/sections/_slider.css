@@ -1,0 +1,115 @@
+#slider-contenedor {
+  width: 100%;
+  height: 72vw;
+}
+.swiper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.swiper-wrapper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+}
+.previuw-next-container {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1;
+}
+.btn-prev,
+.btn-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  color: var(--btn-primary-bg);
+  background: white;
+  border: none;
+  border-radius: 10%;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+.btn-prev:hover,
+.btn-next:hover {
+  background: white;
+  transform: scale(1.1);
+}
+.swiper-pagination {
+  position: absolute;
+  bottom: 20px;
+}
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+.swiper-pagination-bullet-active {
+  background: var(--btn-primary-bg);
+}
+.swiper-scrollbar {
+  background: rgba(0, 0, 0, 0.1);
+  height: 6px;
+}
+.swiper-scrollbar-drag {
+  background: var(--btn-primary-bg);
+}
+@media (min-width: 768px) {
+#slider-contenedor {
+    display: flex;
+    width: 85vw;
+    height: 45vh;
+    justify-content: center;
+  }
+  .swiper-wrapper {
+    top: 0;
+  }
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .btn-prev,
+  .btn-next {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .previuw-next-container {
+    padding: 0 10px;
+  }
+  .swiper-slide {
+    width: 100vw;
+    height: 50vh;
+  }
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (min-width: 992px) {
+  /*  ============================
+    CONTENIDO PRINCIPAL
+    ============================*/
+#slider-contenedor {
+    display: flex;
+    width: 84vw;
+    height: 54vh;
+    justify-content: center;
+  }
+}

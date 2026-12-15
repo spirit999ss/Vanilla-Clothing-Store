@@ -1,0 +1,150 @@
+.productoItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  height: 27rem;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border-radius: 0 0 6.3px 6.3px;
+}
+.descripcionContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 4.33rem;
+  margin: 3px;
+  text-align: center;
+}
+.botonesProducto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  height: 8.1rem;
+
+  margin-top: auto;
+  background-color: #f1f2f6;
+  border-radius: 0 0 6.3px 6.3px;
+}
+.precioAComprar {
+  align-self: flex-start;
+  font-weight: 600;
+  padding: 9px;
+}
+.selectTallasContainer {
+  width: 100%;
+}
+.selectTallasContainer select {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0;
+  padding: 9px 9px;
+}
+.btnCarrito {
+  width: 100%;
+  padding: 9px;
+  background-color: var(--active-accent);
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  margin-top: auto;
+  transition:
+    background-color 0.3s ease,
+    transform 0.1s ease;
+}
+.btnCarrito:hover {
+  background-color: var(--hover-accent);
+}
+.btnCarrito:active {
+  background-color: #27ae60;
+  transform: scale(0.98);
+}
+.btnCarrito.desactivado {
+  cursor: not-allowed;
+  opacity: 0.6;
+  font-weight: 600;
+  font-size: 14px;
+  background-color: #999;
+}
+.btnCarrito.activado {
+  color: #fff;
+
+  background-color: var(--active-accent);
+}
+.btnFavoritoContainer {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #fff;
+  z-index: 3;
+}
+.btnFavorito {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+.imgFav {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  visibility: visible;
+  opacity: 1;
+}
+.imgFav.desactivado {
+  visibility: hidden;
+  opacity: 0;
+}
+.imgRellenoFavorito {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transform: scale(0.8);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.imgRellenoFavorito.activado {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+.noAgregarDosVecesContainer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  width: 280px;
+  padding: 20px;
+
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+
+  background-color: var(--btn-secondary-bg);
+  color: #ffffff;
+  transition: var(--transition-in);
+  z-index: 1000;
+}

@@ -1,54 +1,37 @@
 /* ============================================
    UTILS - FUNCIONES UTILITARIAS
-   ============================================ */
 
-/**
- * Module: utils.js
- * Description: Reusable general-purpose utility functions.
- * Exports: exitGenerico, crearSelectorTallas, hiddenCategorias,
- *          deleteProducto, actualizarContadorCarrito,
- *          mostrarActualizarCarrito, mostrarModalAviso,
- *          abrirCapaLateral, cerrarCapaLateral, crearCapaLateralConExit
- */
 
 /* ============================================
    IMPORTACIONES
    ============================================ */
+
 import {
-  header,
   body,
-  contadorCirculo,
-  spanContador,
-  miniModalCarritoContainer,
-  miniModalCarrito,
-  slider,
-  menuCategorias,
-  menuCategoriasContainer,
-  categoriasMenuLateralWrapper,
-  favoritosContainer,
-  carritoContainer,
-  containers,
-  perfilContainer,
-  modalComprarContainer,
-  width,
   buscarBtnContainer,
+  carritoContainer,
+  categoriasMenuLateralWrapper,
+  contadorCirculo,
+  containers,
+  favoritosContainer,
+  header,
+  menuCategorias,
+  miniModalCarrito,
+  miniModalCarritoContainer,
+  modalComprarContainer,
+  perfilContainer,
+  spanContador,
+  width,
 } from "./selectors.js";
 
-import { carrito } from "./state.js";
 import { assets } from "./assets.js";
+import { carrito } from "./state.js";
 import { renderMiniModalCarrito } from "./render.js";
+
 /* ============================================
    SECTION 1: GENERAL UTILITY FUNCTIONS
    ============================================ */
 
-/**
- * Creates a generic image-based exit button.
- * @param {Object} options - Configuration options
- * @param {Function} options.onClick - Click callback
- * @param {string} options.containerClass - Container CSS class
- * @param {string} options.imgClass - Image CSS class
- * @returns {HTMLElement} Exit button container
- */
 function exitGenerico({ onClick, containerClass = "", imgClass = "" } = {}) {
   const exitContainer = document.createElement("div");
   if (containerClass) exitContainer.classList.add(containerClass);
@@ -69,7 +52,6 @@ function exitGenerico({ onClick, containerClass = "", imgClass = "" } = {}) {
 
 /**
  * Creates the product removal button.
- * @returns {HTMLElement} Delete button container
  */
 function deleteProducto() {
   const deleteProductos = document.createElement("span");
@@ -107,7 +89,6 @@ function hiddenCategorias() {
 
 /**
  * Creates a size selector (S, M, XL).
- * @returns {HTMLElement} Select element with size options
  */
 function crearSelectorTallas() {
   const tallas = ["S", "M", "XL"];
@@ -144,7 +125,6 @@ function actualizarContadorCarrito() {
   if (!contadorCirculo || !spanContador) {
     return;
   }
-  // Keep the counter hidden while these containers are open.
   if (width >= 768) {
     if (
       perfilContainer.classList.contains("activado") ||
@@ -245,9 +225,6 @@ function mostrarModalAviso() {
 
 /**
  * Shows a confirmation modal for quantity updates.
- * @param {number} currentQuantity - Current cart quantity
- * @param {number} newQuantity - Newly selected quantity
- * @returns {Promise<boolean>} True when confirmed, false when cancelled
  */
 function mostrarActualizarCarrito(currentQuantity, newQuantity) {
   return new Promise((resolve) => {
@@ -325,9 +302,6 @@ export function cerrarCapaLateral() {
 
 /**
  * Creates the side-backdrop element with an exit button.
- * @param {HTMLElement} body - Document body element
- * @param {Function} onClose - Close callback
- * @returns {HTMLElement} Created side-backdrop element
  */
 export function crearCapaLateralConExit(body, onClose) {
   let capaLateral = document.querySelector(".capaLateral");

@@ -1,0 +1,43 @@
+fieldset {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  gap: 12px;
+  margin-bottom: 25px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+  justify-content: center;
+}
+fieldset:hover {
+  border-color: var(--btn-accent-bg);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.1);
+}
+legend {
+  font-weight: 600;
+  color: #2c3e50;
+  padding: 0 15px;
+  font-size: 16px;
+  background: linear-gradient(
+    to right,
+    var(--btn-primary-bg),
+    var(--btn-accent-bg)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+fieldset {
+  width: 100%;
+  border: 2px solid #bdc3c7;
+  border-radius: 9px;
+  padding: 8px;
+  margin: 9px;
+}
+legend {
+  padding: 0 10px;
+  font-weight: bold;
+  color: #333;
+}

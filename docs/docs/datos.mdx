@@ -21,14 +21,18 @@ Cada registro de imagen puede contener:
 
 ## localStorage
 
-El navegador conserva:
+El módulo `storage.js` conserva:
 
-- `cart` o contenido equivalente del carrito.
-- Favoritos.
-- Historial y estados de pedidos.
-- Usuario activo.
-- Cache temporal de productos.
-- Datos de pago simulados.
+- `tienda_carrito`: productos agregados al carrito.
+- `tienda_favoritos`: productos marcados como favoritos.
+- `tienda_historial`: historial de pedidos.
+- `tienda_estados_pedidos`: estados asociados a los pedidos.
+- `tienda_usuario_activo`: usuario activo simulado.
+
+El módulo `products.js` utiliza además:
+
+- `products_cache`: catálogo obtenido desde la API.
+- `products_cache_time`: fecha de la última carga.
 
 Los valores son propios del navegador y no sustituyen una base de datos de usuarios o pedidos.
 

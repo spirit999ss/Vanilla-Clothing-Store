@@ -2,16 +2,8 @@
    STATE - APPLICATION STATE
    ============================================ */
 
-/**
- * Module: state.js
- * Description: Manages the application's global state.
- * Exports: historialPedidos, estadosPedidosTabla, contadorPedidos,
- *          generarNumeroPedido, dataGeneralBusqueda, favoritos,
- *          carrito, state, imgTarjetas
- */
-
-import { products } from "./products.js";
 import { assets } from "./assets.js";
+
 /* ============================================
    SECTION 2: ORDER STATUS TABLE
    ============================================ */
@@ -42,7 +34,6 @@ export function generarNumeroPedido() {
 /**
  * Flat list of all products used for search
  * Combines all women's and men's products
- * @type {Array}
  */
 export const dataGeneralBusqueda = [];
 
@@ -52,13 +43,11 @@ export const dataGeneralBusqueda = [];
 
 /**
  * Products marked as favorites by the user
- * @type {Array}
  */
 export let favoritos = [];
 
 /**
  * Products added to the shopping cart
- * @type {Array}
  */
 export let carrito = [];
 
@@ -69,7 +58,6 @@ export let carrito = [];
 /**
  * Global application state
  * Contains registered users and the active user
- * @type {Object}
  */
 export const state = {
   /** Registered users */
@@ -193,7 +181,7 @@ export const state = {
     },
   },
 
-  /** Currently logged-in user (null when no session exists) */
+  /** Currently logged-in user  */
   usuarioActivo: null,
 };
 
@@ -203,7 +191,6 @@ export const state = {
 
 /**
  * Image paths for the different card types
- * @type {Object}
  */
 export const imgTarjetas = {
   visa: assets.visa.src,

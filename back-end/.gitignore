@@ -1,0 +1,60 @@
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Build files
+dist/
+build/
+out/
+
+# Local configuration files
+*.local
+
+# Backup files
+*.bak
+*.old
+*.orig
+
+# Git patches
+*.patch
+
+# Test coverage
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db

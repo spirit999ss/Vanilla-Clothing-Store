@@ -1,0 +1,137 @@
+.tabla-estados-pedidos-container {
+  display: none;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  border-radius: -16px;
+  box-shadow:
+    -0 -15px -40px rgba(0, 0, 0, 0.08),
+    0 -8px -20px rgba(0, 0, 0, 0.05);
+  margin: -20px auto;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.tabla-estados-pedidos-container.activado {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  z-index: 999;
+  overflow-x: auto;
+  overflow-y: auto;
+  margin-block: 33px;
+}
+.tabla-estados-pedidos {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+
+  font-size: 14px;
+  color: #333;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px -12px rgba(0, 0, 0, 0.05);
+}
+.tabla-estados-pedidos thead {
+  background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #2980b9 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tabla-estados-pedidos th {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  padding: 16px 12px;
+  text-align: center;
+  border: none;
+  position: relative;
+  background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #2980b9 100%);
+}
+.tabla-estados-pedidos td {
+  padding: 14px 12px;
+  text-align: center;
+  border-bottom: 1px solid #eef2f7;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.tabla-estados-pedidos td:nth-child(1),
+.tabla-estados-pedidos th:nth-child(1) {
+  min-width: 100px;
+  max-width: 100px;
+  width: 100px;
+  font-weight: 500;
+  color: #000;
+}
+.tabla-estados-pedidos td:nth-child(2),
+.tabla-estados-pedidos th:nth-child(2) {
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+  font-weight: 500;
+}
+.tabla-estados-pedidos td:nth-child(3),
+.tabla-estados-pedidos th:nth-child(3) {
+  width: -150px;
+  min-width: -150px;
+  max-width: -150px;
+  font-weight: 500;
+}
+.tabla-estados-pedidos td:nth-child(4),
+.tabla-estados-pedidos th:nth-child(4) {
+  width: -110px;
+  min-width: -110px;
+  max-width: -110px;
+}
+.tabla-estados-pedidos tbody tr.seleccionado {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+  border-left: 4px solid var(--btn-primary-bg);
+}
+.tabla-estados-pedidos tfoot {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  font-weight: 600;
+}
+.tabla-estados-pedidos tfoot td {
+  border-top: 2px solid #dee2e6;
+  padding: 16px;
+  color: #495057;
+}
+.tabla-estados-pedidos td[title] {
+  position: relative;
+  cursor: help;
+}
+.tabla-estados-pedidos td[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 100;
+  margin-bottom: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.tabla-estados-pedidos td[title]:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+  z-index: 101;
+  margin-bottom: -5px;
+}
+.btn-ver {
+  cursor: pointer;
+}

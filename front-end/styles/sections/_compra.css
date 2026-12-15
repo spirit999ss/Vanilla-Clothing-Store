@@ -1,0 +1,582 @@
+.detalles-compra-container {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  width: 240px;
+  height: 200px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 42px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+.detalles-compra-container h4 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: var(--active-accent);
+  text-align: center;
+}
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+.subtotal span {
+  font-weight: bold;
+  color: #000;
+}
+.detalles-compra-container h5 {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #555;
+  text-align: center;
+}
+.metodos-pago {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.imgPago {
+  width: 45px;
+  height: auto;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+.imgPago:hover {
+  transform: scale(1.1);
+}
+.btnPagar {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--active-accent);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.1s ease;
+}
+.btnPagar:hover {
+  background-color: var(--hover-accent);
+}
+.btnPagar:active {
+  background-color: #27ae60;
+  transform: scale(0.97);
+}
+.modal-comprar-container {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(5px);
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-out);
+}
+.modal-comprar-container.activado {
+  opacity: 1;
+  visibility: visible;
+  transition: var(--transition-in);
+  z-index: 1000;
+}
+.exitModalCompra {
+  position: fixed;
+  top: 0;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.exitModalCompra img {
+  width: 90%;
+  height: 90%;
+  border: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.modal-comprar-container-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  width: 100vw;
+  height: 96vh;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow-y: auto;
+}
+.modal-comprar-container-wrapper > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  justify-content: center;
+}
+.productos-modal-compra-container {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 93%;
+  height: 540px;
+  background-color: var(--color-bg-box2);
+}
+.eliminarTodoLosProductosContainer {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+
+  width: 100px;
+  height: 27px;
+}
+.eliminarTodoLosProductosContainer button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  cursor: pointer;
+}
+.eliminarTodoLosProductosContainer img {
+  width: 18px;
+  height: 18px;
+}
+.productos-modal-compra-container h3 {
+  font-size: 18px;
+  padding: 10px;
+  color: #444444;
+}
+.productos-modal-compra-container h3 span {
+  font-size: 14px;
+  color: #777777;
+}
+.productos-modal-compra {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 200px;
+  gap: 6.3px;
+  padding: 3.3px;
+  overflow-y: auto;
+}
+.productoModalCompra {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 93px;
+  min-height: 120px;
+  background-color: #fff;
+}
+.imgModalCompra {
+  width: 33%;
+  padding-right: 6px;
+}
+.deleteModalCompra {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 27px;
+  height: 27px;
+  z-index: 1;
+  background-color: transparent;
+}
+.deleteModalCompra img {
+  width: 24px;
+  height: 24px;
+}
+.detallesModalCompra {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 13px;
+}
+.descripcionModalCompra {
+  width: 89%;
+  height: 70%;
+}
+.infoCompraModalCompra {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  height: 40%;
+  font-size: 12px;
+  font-weight: 600;
+}
+.detalles-compra {
+  width: 93%;
+  height: 210px;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6px;
+  background-color: var(--color-bg-box2);
+}
+.detalles-compra h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  padding: 10px;
+  color: #444444;
+}
+.total-compra {
+  display: flex;
+  flex-direction: column;
+  width: 93%;
+  padding: 10px;
+  gap: 10px;
+}
+.total-compra div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.total-compra .total {
+  font-weight: bold;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #222222;
+}
+.proceso-compra-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 420px;
+}
+.centrar-contenido-compra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 93%;
+  height: 100%;
+}
+.centrar-contenido-compra div {
+  width: 100%;
+}
+.verificacion-tarjeta-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 6px;
+  background-color: #95a5a6;
+}
+.tarjeta-aceptadas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 3.6em;
+  background: #dedede;
+}
+.tarjeta-aceptadas h3 {
+  font-size: 14px;
+  margin: 6px;
+  color: #555555;
+}
+.botones-tipo-pago {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  gap: 18px;
+}
+.botones-tipo-pago {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 18px;
+}
+.botones-tipo-pago button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 5px;
+  transition: all 0.2s ease;
+}
+.botones-tipo-pago button img {
+  width: 56px;
+  height: auto;
+}
+.botones-tipo-pago button:hover {
+  transform: scale(1.1);
+}
+.btn-forma-pago-visa.activado,
+.btn-forma-pago-mastercard.activado,
+.btn-forma-pago-paypal.activado {
+  border-bottom: 3px solid var(--btn-primary-bg);
+}
+.verificacion-tarjeta-container h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+  color: #444444;
+}
+.verificacion-tarjeta-container label {
+  display: flex;
+  flex-direction: column;
+
+  font-size: 13.9px;
+  color: #555555;
+  width: 90%;
+}
+.verificacion-tarjeta-container #nombre,
+#input-numero-tarjeta-compra {
+  width: 100%;
+}
+.verificacion-tarjeta-container input {
+  width: 5rem;
+  padding: 9px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.verificacion-tarjeta-container input:focus {
+  border-color: var(--btn-primary-bg);
+  outline: none;
+}
+.input-numero-tarjeta-compra {
+  position: relative;
+  display: block;
+}
+.input-tarjetas-compra-wrapper {
+  position: relative;
+  width: 100%;
+}
+#titular-paypal-pago,
+.input-tarjetas-compra-wrapper input {
+  width: 100%;
+  padding-left: 58px;
+  padding-right: 15px;
+  box-sizing: border-box;
+}
+.tarjeta-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 22px;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.input-email-paypal-compra {
+  position: relative;
+  display: block;
+}
+.input-paypal-compra-wrapper {
+  position: relative;
+  width: 100%;
+}
+#titular-paypal-pago,
+#email-paypal,
+.input-paypal-compra-wrapper input {
+  width: 100%;
+  padding-right: 15px;
+  box-sizing: border-box;
+}
+#img-paypal-icon,
+#img-paypal-icon-confirmar {
+  position: absolute;
+  left: 9px;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 27px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#img-paypal-icon.imgInputTarjetaActiva {
+  opacity: 1;
+}
+#img-paypal-icon-confirmar.imgInputTarjetaActiva {
+  opacity: 1;
+}
+.tarjeta-icon.imgInputTarjetaActiva {
+  opacity: 1;
+}
+.fecha-expiracion-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 18px;
+}
+.fecha-expiracion-container input {
+  width: 100%;
+  padding: 12px;
+}
+#btn-tarjetas-pago,
+#btn-paypal-pago {
+  background-color: var(--btn-primary-bg);
+  color: #ffffff;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 10px;
+}
+#btn-tarjetas-pago:hover {
+  background-color: var(--hover-btn-primary);
+}
+.form-tarjetas-pago.desactivado {
+  display: none;
+}
+.form-paypal-pago.activado {
+  display: block;
+}
+.form-tarjetas-pago fieldset {
+  width: 100%;
+  margin: 0;
+  margin-top: 1em;
+}
+.form-tarjetas-pago div,
+.form-paypal-pago div {
+  position: relative;
+}
+.form-tarjetas-pago div img,
+.form-paypal-pago div img {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 22px;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.form-tarjetas-pago input {
+  width: 100%;
+  padding-left: 58px;
+}
+.eliminarProductosConfirmar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.eliminarTodoConfirmarModalCompra {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.eliminarTodoConfirmarModalCompra p {
+  font-size: 16px;
+  color: #333;
+  margin: 0;
+}
+.eliminarTodoConfirmarModalCompra button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+.eliminarTodoConfirmarModalCompra button:nth-of-type(1) {
+  background-color: var(--btn-accent-bg);
+  color: #fff;
+}
+.eliminarTodoConfirmarModalCompra button:nth-of-type(1):hover {
+  background-color: #c0392b;
+}
+.eliminarTodoConfirmarModalCompra button:nth-of-type(2) {
+  background-color: #95a5a6;
+  color: #fff;
+}
+.eliminarTodoConfirmarModalCompra button:nth-of-type(2):hover {
+  background-color: #7f8c8d;
+}
+@media (min-width: 768px) {
+.detalles-compra-container {
+    width: 170px;
+    height: 240px;
+    margin-top: 9px;
+    margin-left: 15px;
+    margin-right: 9px;
+  }
+  .metodos-pago {
+    gap: 10px;
+  }
+.modal-comprar-container-wrapper {
+    flex-direction: row;
+    overflow-y: hidden;
+  }
+  .modal-comprar-container-wrapper > div {
+    height: 90vh;
+  }
+.productos-modal-compra {
+    flex: 1;
+    min-height: 200px;
+    max-height: 400px;
+    height: 400px;
+    overflow-y: auto;
+  }
+  .productoModalCompra {
+    height: 120px;
+  }
+.proceso-compra-container {
+    height: 100vh;
+  }
+  .form-tarjeta-pago-container {
+    height: 100%;
+  }
+}
+@media (min-width: 992px) {
+  .detalles-compra-container {
+    flex-grow: 1;
+    width: 170px;
+    height: 250px;
+  }
+  .imgPago {
+    width: 54px;
+  }
+}

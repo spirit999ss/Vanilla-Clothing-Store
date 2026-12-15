@@ -1,0 +1,51 @@
+/*  ============================
+    CONTENIDO PRINCIPAL
+    ============================*/
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: auto;
+}
+.title {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  min-height: 15vh;
+  margin: 6vh;
+  padding: 21px;
+}
+@media (min-width: 768px) {
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85vw;
+    height: 15vh;
+    margin-top: 1.8vh;
+    margin-bottom: 1.8vh;
+  }
+  /*  ============================
+    CONTENIDO PRINCIPAL
+    ============================*/
+  main {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    min-height: 100vh;
+  }
+}
+@media (min-width: 992px) {
+  /* =====================
+    BODY
+  ===================== */
+
+  .title {
+    width: 84vw;
+  }
+}

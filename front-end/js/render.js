@@ -3,69 +3,54 @@
 ============================== */
 
 import {
-  body,
-  header,
-  favoritosContainer,
-  carritoContainer,
-  width,
-  miniModalCarrito,
-  miniModalCarritoContainer,
-  modalComprarContainer,
-  containers,
-  formTarjeta,
-  formPaypal,
-  btnVisaMastercard,
-  btnPaypal,
-  btnsPerfil,
-  btnActivoFijo,
-  logInLogo,
-  imgVolver,
-  encabezadoPedidoContainer,
-  historialPedidosContainer,
-  perfilContainer,
-  contenedoresPerfil,
-  menuCategorias,
-  menuCategoriasContainer,
-  categoriasMenuLateralWrapper,
-  loginContainer,
-  containerInput,
-  buscarContainer,
-  inputBuscar,
-  iconoLogin,
-} from "./selectors.js";
-
-import {
-  historialPedidos,
-  estadosPedidosTabla,
-  favoritos,
-  carrito,
-  state,
-  imgTarjetas,
-} from "./state.js";
-
-import { dataMujeres, dataHombres } from "./products.js";
-
-import {
+  actualizarContadorCarrito,
   crearSelectorTallas,
   deleteProducto,
-  actualizarContadorCarrito,
   exitGenerico,
   mostrarActualizarCarrito,
   mostrarModalAviso,
-  crearCapaLateralConExit,
-  hiddenCategorias,
 } from "./utils.js";
 import {
-  facturaContainer,
-  descargarFacturaPDF,
-  generarFactura,
-  cerrarFactura,
-} from "./events.js";
-
+  body,
+  btnActivoFijo,
+  btnPaypal,
+  btnVisaMastercard,
+  btnsPerfil,
+  buscarContainer,
+  carritoContainer,
+  containers,
+  contenedoresPerfil,
+  encabezadoPedidoContainer,
+  favoritosContainer,
+  formPaypal,
+  formTarjeta,
+  header,
+  historialPedidosContainer,
+  imgVolver,
+  logInLogo,
+  loginContainer,
+  menuCategorias,
+  menuCategoriasContainer,
+  miniModalCarrito,
+  miniModalCarritoContainer,
+  modalComprarContainer,
+  perfilContainer,
+  width,
+} from "./selectors.js";
+import {
+  carrito,
+  estadosPedidosTabla,
+  favoritos,
+  historialPedidos,
+  imgTarjetas,
+  state,
+} from "./state.js";
+import { dataHombres, dataMujeres } from "./products.js";
 
 import { assets } from "./assets.js";
-
+import { generarFactura } from "./events.js";
 import { saveToLocalStorage } from "./storage.js";
+
 /* ==============================
   FUNCIONES DE UTILIDAD GENERAL
 ============================== */
@@ -176,7 +161,6 @@ function populateGrid(gridSelector, items) {
 
   const fragment = document.createDocumentFragment();
 
-
   items.forEach((item) => {
     const productoItem = document.createElement("div");
     productoItem.classList.add("productoItem");
@@ -220,7 +204,7 @@ function populateGrid(gridSelector, items) {
       } else {
         imgRellenoFavorito.classList.remove("activado");
         imgFav.classList.remove("desactivado");
-if (productoExiste) {
+        if (productoExiste) {
           const index = favoritos.findIndex((p) => p.id === item.id);
           if (index !== -1) {
             favoritos.splice(index, 1);
@@ -283,7 +267,7 @@ function imgZoom(imgElement, initialIndex = 0) {
   const arrayImagenes = Array.from(imagenesPrincipales);
   let currentIndex = isNaN(initialIndex) ? 0 : initialIndex;
   zoomImgClone.src = originalSrc;
-const izquierdaContainer = document.createElement("button");
+  const izquierdaContainer = document.createElement("button");
   izquierdaContainer.classList.add("izquierdaContainer");
 
   const imgIzquierda = document.createElement("img");
@@ -373,7 +357,7 @@ function crearBtnProducto(item) {
       (producto) =>
         producto.id === item.id && producto.talla === tallaSeleccionada,
     );
-if (!productoExiste) {
+    if (!productoExiste) {
       carrito.push({
         id: item.id,
         src: item.src,
@@ -509,7 +493,6 @@ function renderFavoritos() {
     detallesProducto.classList.add("detallesProducto");
     const deleteBtn = deleteProducto();
     deleteBtn.addEventListener("click", () => {
-
       sincronizarBotonFavorito();
 
       eliminarFavorito(item.id);
@@ -560,7 +543,7 @@ function renderFavoritos() {
       sincronizarBotonFavorito();
       actualizarContadorCarrito();
       sincronizarBotonCarrito();
-if (favoritosContainer.classList.contains("activado")) {
+      if (favoritosContainer.classList.contains("activado")) {
         miniModalCarrito.classList.remove("activado");
         miniModalCarritoContainer.classList.remove("activado");
       }
@@ -752,7 +735,7 @@ function renderCarrito() {
     const descripcion = crearDescripcionProducto(item);
     detallesProducto.appendChild(descripcion);
     descripcion.classList.add("descripcionCarrito");
-const infoCompraCarrito = document.createElement("div");
+    const infoCompraCarrito = document.createElement("div");
     infoCompraCarrito.classList.add("infoCompraCarrito");
     const precioProducto = document.createElement("p");
     precioProducto.textContent = `$${item.precio}`;
@@ -771,7 +754,7 @@ const infoCompraCarrito = document.createElement("div");
     );
 
     detallesProducto.appendChild(infoCompraCarrito);
-const carritoAgregarFavorito = document.createElement("div");
+    const carritoAgregarFavorito = document.createElement("div");
     carritoAgregarFavorito.classList.add("carritoAgregarFavorito");
     const btnFavorito = document.createElement("span");
     btnFavorito.textContent = "Agregar a Favoritos";
@@ -1057,7 +1040,7 @@ function renderModalCompra() {
     detalles.classList.add("detallesModalCompra");
     const descripcion = crearDescripcionProducto(item);
     descripcion.classList.add("descripcionModalCompra");
-const infoCompra = document.createElement("div");
+    const infoCompra = document.createElement("div");
     infoCompra.classList.add("infoCompraModalCompra");
     const precio = document.createElement("p");
     precio.textContent = `$${item.precio}`;
@@ -1234,8 +1217,6 @@ productosHombre.zapatos = dataHombres.zapatos;
 productosHombre.conjuntos = dataHombres.conjuntos;
 productosHombre.accesorios = dataHombres.accesorios;
 
-
-
 populateGrid(".vestidos-grid", productosMujer.vestidos);
 populateGrid(".blusas-grid", productosMujer.blusas);
 populateGrid(".pantalones-mujer-grid", productosMujer.pantalones);
@@ -1317,8 +1298,7 @@ export function renderImgUsuario() {
 
   const usuarioActivo = localStorage.getItem("usuarioActivo");
   if (usuarioActivo) {
-  }
-  else {
+  } else {
     img.src = state.usuarioActivo.imagen;
     img.alt = state.usuarioActivo.nombre;
     img.classList.add("userlogInActivo");
@@ -1410,7 +1390,9 @@ renderEstadoTabla();
 function renderPedidoDetalle(pedido) {
   const template = document.getElementById("pedido-detalle-template");
   if (!template) {
-    console.error("Order detail template #pedido-detalle-template was not found");
+    console.error(
+      "Order detail template #pedido-detalle-template was not found",
+    );
     return;
   }
   const clone = template.content.cloneNode(true);
@@ -1554,7 +1536,6 @@ export function renderizarTarjetas() {
       container.append(mensaje);
     }
   });
-
 
   const template = document.getElementById("tarjeta-template");
   if (!usuarioActivo) {
@@ -1780,8 +1761,7 @@ btnGuardarTarjeta.addEventListener("click", (e) => {
   formTarjeta.reset();
   renderizarTarjetas();
 });
-const guardarPaypal =
-  document.getElementById("guardar-paypal");
+const guardarPaypal = document.getElementById("guardar-paypal");
 
 guardarPaypal.addEventListener("click", (e) => {
   e.preventDefault();
@@ -1859,7 +1839,6 @@ function moverBtnCategorias() {
 
   if (width >= 768) {
     header.appendChild(btnContainer);
-
   } else {
     categoriasContainer.appendChild(btnContainer);
   }
@@ -1905,7 +1884,6 @@ export function renderPrincipalResize() {
     menuCategorias.classList.add("activado");
     menuCategoriasContainer.classList.add("activado");
   } else {
-
     menuCategorias.classList.remove("activado");
     menuCategoriasContainer.classList.remove("activado");
     contenedoresPerfil.forEach((c) => {

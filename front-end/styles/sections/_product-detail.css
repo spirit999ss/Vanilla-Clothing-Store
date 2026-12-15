@@ -1,0 +1,109 @@
+.backdropZoomImg {
+  position: fixed;
+  top: 63px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: calc(100vh - 63px);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-out);
+}
+.backdropZoomImg.activado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: visible;
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-in);
+  cursor: pointer;
+  z-index: 999;
+}
+.imgZoomContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84vw;
+  height: 81vh;
+  z-index: 999;
+  background-color: #f8f9fa;
+}
+.zoomImgClone {
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+}
+.imgContainer {
+  position: relative;
+  height: 63%;
+}
+.productoItem .imgZoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: var(--transition-in);
+  cursor: pointer;
+}
+.productoItem.ZoomImg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+.productoItem.ZoomImg {
+  cursor: zoom-out;
+  transform: scale(1);
+}
+.productoItem.ZoomImg .botonesProducto,
+.productoItem.ZoomImg .descripcionProducto {
+  display: none;
+}
+.izquierdaContainer,
+.derechaContainer {
+  position: absolute;
+  top: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 9px;
+  border-radius: 50%;
+  background-color: var(--btn-primary-bg);
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+.izquierdaContainer {
+  left: 9vw;
+}
+.derechaContainer {
+  right: 9vw;
+}
+.izquierdaContainer img,
+.derechaContainer img {
+  width: 21px;
+  height: 21px;
+  width: 100%;
+
+  width: 36px;
+  height: 36px;
+}
+.izquierdaContainer:hover,
+.derechaContainer:hover {
+  background-color: #fff;
+}

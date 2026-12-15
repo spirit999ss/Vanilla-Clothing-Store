@@ -1,33 +1,52 @@
 # La Bella y la Bestia
 
-**Tienda de moda responsive desarrollada con JavaScript, HTML y CSS.**
+**Tienda de moda responsive desarrollada con JavaScript, HTML5 y CSS3.**
 
-Proyecto front-end orientado a ofrecer una experiencia completa de ecommerce: catálogo visual, búsqueda, favoritos, carrito, perfiles de usuario, simulación de pagos y generación de facturas.
+La Bella y la Bestia es un proyecto de ecommerce que ofrece una experiencia de compra de ropa mediante una interfaz dinámica, un catálogo organizado por categorías y funcionalidades de gestión de usuarios, favoritos, carrito y pedidos.
 
-## Vista del proyecto
+El proyecto utiliza una arquitectura separada en dos módulos principales: un frontend desarrollado con JavaScript Vanilla y un backend construido con Node.js y Express, conectado a Firebase y Cloudinary.
 
-- **Demo frontend:** https://vanilla-clothing-store-frontend.vercel.app
-- **API desplegada:** https://vanilla-clothing-store-backend.vercel.app
-- **Estado:** proyecto funcional de portafolio
+## 🌐 Demo del proyecto
 
-## Características principales
+- **Frontend:** https://vanilla-clothing-store-frontend.vercel.app
+- **Backend API:** https://vanilla-clothing-store-backend.vercel.app
+- **Estado:** Proyecto funcional de portafolio.
 
-- Catálogo dividido en productos de mujer y hombre.
-- Navegación por categorías y slider de productos destacados.
+## ✨ Características principales
+
+### Catálogo y navegación
+
+- Catálogo de productos para mujer y hombre.
+- Navegación por categorías.
+- Slider de productos destacados.
 - Buscador con filtrado dinámico.
-- Favoritos persistentes y carrito de compras.
-- Selector de tallas y cantidades.
-- Registro e inicio de sesión simulado.
-- Perfil editable y cambio de contraseña.
-- Métodos de pago simulados.
+- Carga de productos e imágenes desde Firebase y Cloudinary.
+
+### Compras
+
+- Carrito de compras.
+- Lista de productos favoritos.
+- Selección de tallas y cantidades.
+- Persistencia de información mediante `localStorage`.
+- Simulación del proceso de compra y pago.
+
+### Usuarios y pedidos
+
+- Registro e inicio de sesión simulados.
+- Perfil de usuario editable.
+- Cambio de contraseña simulado.
 - Historial y seguimiento visual de pedidos.
 - Dashboard de estadísticas de pedidos.
 - Generación y descarga de facturas en PDF.
-- Persistencia mediante `localStorage`.
-- Carga de productos e imágenes desde Firebase y Cloudinary.
-- Diseño responsive para móvil, tablet y escritorio.
 
-## Tecnologías
+### Interfaz
+
+- Diseño responsive.
+- Adaptación a dispositivos móviles, tablets y escritorio.
+- Componentes organizados por funcionalidades.
+- Renderizado dinámico mediante JavaScript.
+
+## 🛠️ Tecnologías utilizadas
 
 ### Frontend
 
@@ -42,89 +61,136 @@ Proyecto front-end orientado a ofrecer una experiencia completa de ecommerce: ca
 - Node.js
 - Express
 - Firebase Admin SDK
+- Firebase Firestore
 - Cloudinary SDK
 - CORS
 - dotenv
 
-## Arquitectura
-
-El proyecto utiliza una arquitectura sencilla de dos capas:
+## 📁 Estructura del proyecto
 
 ```text
-Navegador
-  |
-  |-- HTML, CSS y módulos JavaScript
-  |-- Estado de interfaz y datos locales
-  |-- Caché y preferencias en localStorage
-  |
-  +--> API Express
-         |
-         |-- Firebase Firestore
-         |-- Cloudinary
-         +-- Reglas de migración de imágenes
-```
-
-### Organización del frontend
-
-```text
-front-end/
-├── index.html
-├── style.css
-└── js/
-    ├── assets.js
-    ├── events.js
-    ├── main.js
-    ├── products.js
-    ├── render.js
-    ├── selectors.js
-    ├── state.js
-    ├── storage.js
-    └── utils.js
-```
-
-- `assets.js`: recursos visuales y textos alternativos.
-- `events.js`: interacción y flujos de usuario.
-- `main.js`: inicialización de la aplicación.
-- `products.js`: carga y clasificación del catálogo.
-- `render.js`: representación dinámica del DOM.
-- `selectors.js`: referencias centralizadas a elementos HTML.
-- `state.js`: estado de usuarios, pedidos, favoritos y carrito.
-- `storage.js`: lectura y escritura de datos locales.
-- `utils.js`: funciones reutilizables de interfaz.
-
-### Organización del backend
-
-```text
-back-end/
-├── server.js
+Vanilla-Clothing-Store/
+│
+├── .github/
+│
+├── back-end/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── matcher/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   │
+│   ├── server.js
+│   ├── package.json
+│   └── .gitignore
+│
+├── docs/
+│
+├── front-end/
+│   ├── js/
+│   │   ├── assets.js
+│   │   ├── events.js
+│   │   ├── main.js
+│   │   ├── products.js
+│   │   ├── render.js
+│   │   ├── selectors.js
+│   │   ├── state.js
+│   │   ├── storage.js
+│   │   └── utils.js
+│   │
+│   ├── styles/
+│   │   ├── auth/
+│   │   ├── base/
+│   │   ├── components/
+│   │   ├── layout/
+│   │   ├── sections/
+│   │   ├── utilities/
+│   │   └── main.css
+│   │
+│   └── index.html
+│
+├── .gitignore
 ├── package.json
-└── package-lock.json
+└── README.md
 ```
 
-El servidor expone consultas de productos, utilidades para Cloudinary y procesos de migración de referencias de imágenes.
+## 🖥️ Arquitectura del frontend
 
-## API disponible
+El frontend utiliza JavaScript Vanilla con módulos ES6 para separar responsabilidades y mantener organizada la lógica de la aplicación.
 
-| Método | Ruta | Descripción |
-| --- | --- | --- |
-| `GET` | `/` | Comprueba el estado del servidor. |
-| `GET` | `/api/products-with-images` | Devuelve productos de Firestore con URLs de Cloudinary. |
-| `GET` | `/api/check-firebase` | Consulta una muestra de productos de Firestore. |
-| `GET` | `/api/images` | Lista imágenes disponibles en Cloudinary. |
-| `GET` | `/api/image-urls` | Devuelve URLs de imágenes en formato JSON. |
-| `GET` | `/api/image-urls-text` | Devuelve URLs de imágenes como texto plano. |
-| `GET` | `/api/multiple-candidates` | Detecta productos con candidatos de imagen duplicados. |
-| `POST` | `/api/migrate-image-urls` | Ejecuta la migración de imágenes a Firestore; usa simulación por defecto. |
+### Carpeta `js/`
 
-## Requisitos
+| Archivo        | Responsabilidad                            |
+| -------------- | ------------------------------------------ |
+| `assets.js`    | Recursos visuales y textos alternativos.   |
+| `events.js`    | Eventos e interacciones del usuario.       |
+| `main.js`      | Inicialización de la aplicación.           |
+| `products.js`  | Carga y clasificación de productos.        |
+| `render.js`    | Renderizado dinámico de elementos del DOM. |
+| `selectors.js` | Selectores y referencias a elementos HTML. |
+| `state.js`     | Gestión del estado de la aplicación.       |
+| `storage.js`   | Persistencia de datos en localStorage.     |
+| `utils.js`     | Funciones auxiliares reutilizables.        |
+
+### Carpeta `styles/`
+
+| Carpeta / archivo | Responsabilidad                           |
+| ----------------- | ----------------------------------------- |
+| `auth/`           | Estilos relacionados con autenticación.   |
+| `base/`           | Estilos y configuraciones fundamentales.  |
+| `components/`     | Estilos de componentes reutilizables.     |
+| `layout/`         | Estructura y distribución de la interfaz. |
+| `sections/`       | Estilos de las diferentes secciones.      |
+| `utilities/`      | Clases y utilidades CSS.                  |
+| `main.css`        | Punto de entrada de los estilos.          |
+
+## ⚙️ Arquitectura del backend
+
+El backend está desarrollado con Node.js y Express, utilizando una estructura modular para separar las responsabilidades de la API.
+
+### Organización de `back-end/src/`
+
+| Carpeta / archivo | Responsabilidad                                         |
+| ----------------- | ------------------------------------------------------- |
+| `config/`         | Configuración de servicios externos.                    |
+| `controllers/`    | Gestión de la lógica de las solicitudes HTTP.           |
+| `matcher/`        | Funcionalidades de coincidencia y búsqueda de imágenes. |
+| `middleware/`     | Middleware para el procesamiento de solicitudes.        |
+| `routes/`         | Definición de las rutas de la API.                      |
+| `services/`       | Comunicación con Firebase y Cloudinary.                 |
+| `utils/`          | Funciones auxiliares del backend.                       |
+| `app.js`          | Configuración de la aplicación Express.                 |
+| `server.js`       | Inicialización del servidor.                            |
+
+## 🔌 API REST
+
+| Método | Endpoint                    | Descripción                                             |
+| ------ | --------------------------- | ------------------------------------------------------- |
+| `GET`  | `/`                         | Comprueba el estado del servidor.                       |
+| `GET`  | `/api/products-with-images` | Devuelve productos de Firestore con URLs de Cloudinary. |
+| `GET`  | `/api/check-firebase`       | Consulta una muestra de productos de Firestore.         |
+| `GET`  | `/api/images`               | Lista imágenes disponibles en Cloudinary.               |
+| `GET`  | `/api/image-urls`           | Devuelve URLs de imágenes en formato JSON.              |
+| `GET`  | `/api/image-urls-text`      | Devuelve URLs de imágenes como texto plano.             |
+| `GET`  | `/api/multiple-candidates`  | Detecta productos con candidatos de imagen duplicados.  |
+| `POST` | `/api/migrate-image-urls`   | Ejecuta la migración de URLs de imágenes a Firestore.   |
+
+**Nota:** El endpoint de migración utiliza el modo de simulación por defecto.
+
+## 🚀 Instalación y ejecución
+
+### Requisitos previos
 
 - Node.js 18 o superior.
 - npm.
-- Un navegador moderno.
+- Navegador moderno.
 - Proyecto configurado en Firebase.
-- Cuenta configurada en Cloudinary.
-
-## Instalación y ejecución
+- Cuenta de Cloudinary.
 
 ### 1. Clonar el repositorio
 
@@ -133,7 +199,7 @@ git clone <URL_DEL_REPOSITORIO>
 cd Vanilla-Clothing-Store
 ```
 
-### 2. Ejecutar el backend
+### 2. Configurar e iniciar el backend
 
 ```bash
 cd back-end
@@ -141,111 +207,142 @@ npm install
 npm start
 ```
 
-Por defecto, el servidor utiliza el puerto `3000`, salvo que se configure otro mediante el entorno.
+El servidor utiliza el puerto `3000` por defecto, salvo que se configure otro mediante variables de entorno.
 
-### 3. Ejecutar el frontend
+### 3. Iniciar el frontend
 
-Desde la carpeta `front-end`, sirve los archivos con un servidor HTTP local:
+Desde otra terminal:
 
 ```bash
+cd front-end
 npx serve . -l 5500
 ```
 
-Después abre:
+Abre el navegador en:
 
 ```text
 http://localhost:5500
 ```
 
-## Configuración del backend
+## 🔐 Variables de entorno
 
-El backend espera variables de entorno para Cloudinary, Firebase y CORS. Los nombres utilizados por el código son:
+Crea un archivo `.env` dentro de `back-end/`:
 
-- `PORT`
-- `FRONTEND_URL`
-- `CLOUDINARY_CLOUD_NAME`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
-- `FIREBASE_SERVICE_ACCOUNT`
+```env
+PORT=3000
+FRONTEND_URL=http://localhost:5500
 
-Crea un archivo local `back-end/.env` para el entorno de desarrollo. No compartas ni agregues al control de versiones credenciales, claves privadas, certificados o cuentas de servicio.
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
 
-El valor de `FIREBASE_SERVICE_ACCOUNT` debe representar el JSON completo de la cuenta de servicio utilizada por el servidor.
+FIREBASE_SERVICE_ACCOUNT=
+```
 
-## Persistencia local
+### Configuración de Firebase
 
-El navegador almacena:
+`FIREBASE_SERVICE_ACCOUNT` debe contener el JSON completo de la cuenta de servicio utilizada por Firebase Admin SDK.
+
+### Configuración de Cloudinary
+
+Se necesitan las credenciales correspondientes a la cuenta de Cloudinary para gestionar y consultar las imágenes.
+
+**Importante:** No publiques archivos `.env`, claves privadas, certificados ni credenciales de servicios externos en el repositorio.
+
+## 💾 Persistencia de datos
+
+El frontend utiliza `localStorage` para mantener información entre sesiones del navegador.
+
+Entre los datos almacenados se encuentran:
 
 - Productos y favoritos.
 - Contenido del carrito.
-- Historial y estados de pedidos.
+- Historial de pedidos.
+- Estados de pedidos.
 - Usuario activo.
 - Caché temporal de productos.
 - Métodos de pago simulados.
 
-Para reiniciar el estado durante pruebas, elimina los datos del sitio desde las herramientas de desarrollo del navegador.
+Para reiniciar el estado de la aplicación durante las pruebas, puedes eliminar los datos almacenados desde las herramientas de desarrollo del navegador.
 
-## Scripts disponibles
+## 📦 Scripts disponibles
 
-En `back-end/package.json`:
+### Backend
+
+Desde `back-end/`:
 
 ```bash
 npm start
 npm test
 ```
 
-Actualmente `npm start` inicia el servidor Express y el proyecto todavía no incluye una suite automatizada configurada en `npm test`.
+- `npm start`: inicia el servidor Express.
+- `npm test`: actualmente no dispone de una suite de pruebas automatizadas configurada.
 
-El frontend no contiene scripts de npm propios.
+### Documentación
 
-## Flujo de usuario
+Desde la raíz del proyecto:
 
-1. El usuario explora el catálogo por género y categoría.
-2. Selecciona talla y cantidad.
-3. Agrega productos al carrito o a favoritos.
-4. Inicia o registra una sesión simulada.
-5. Completa una compra mediante el flujo de pago local.
-6. Consulta el pedido, cambia su estado en el dashboard de pruebas y genera una factura.
+```bash
+npm run docs:install
+npm run docs:start
+npm run docs:build
+```
 
-## Consideraciones de seguridad
+Estos comandos permiten instalar dependencias, iniciar y generar la versión estática de la documentación Docusaurus.
 
-Este proyecto demuestra flujos de interfaz y persistencia local. Los usuarios, contraseñas, tarjetas y pagos incluidos son simulados y no representan un sistema autenticado ni una pasarela de pago real.
+## 🔄 Flujo de compra
 
-Antes de utilizarlo en producción:
+1. El usuario ingresa a la tienda y explora el catálogo.
+2. Selecciona productos, tallas y cantidades.
+3. Agrega artículos al carrito o a favoritos.
+4. Inicia sesión o crea una cuenta mediante el flujo simulado.
+5. Completa el proceso de compra utilizando los métodos de pago de demostración.
+6. Consulta sus pedidos y su seguimiento.
+7. Accede al dashboard de estadísticas y genera facturas en PDF.
 
-- Implementar autenticación segura.
-- Migrar la información sensible a un backend protegido.
+## 🔒 Consideraciones de seguridad
+
+Este proyecto implementa funcionalidades de demostración para representar los principales flujos de un ecommerce.
+
+Los usuarios, contraseñas, tarjetas y pagos incluidos son simulados. No constituyen un sistema de autenticación ni una pasarela de pago real.
+
+Para una implementación en producción sería necesario:
+
+- Incorporar autenticación segura.
+- Implementar autorización y control de acceso.
+- Gestionar información sensible exclusivamente desde servicios protegidos.
 - Integrar una pasarela de pago certificada.
-- Validar datos en el servidor.
-- Configurar una política CORS específica.
-- Gestionar secretos mediante un proveedor seguro.
+- Validar y sanitizar los datos en el servidor.
+- Restringir correctamente las políticas CORS.
+- Gestionar credenciales mediante variables de entorno seguras.
+- Incorporar mecanismos de protección y validación de solicitudes.
 
-## Posibles mejoras
+## 🚧 Posibles mejoras
 
-- Migrar el estado global a una arquitectura con gestión estructurada.
-- Incorporar una base de datos de usuarios y pedidos.
-- Implementar autenticación con Firebase Authentication.
+- Implementar Firebase Authentication.
+- Migrar la gestión de usuarios y pedidos a una persistencia centralizada.
 - Integrar una pasarela de pagos real.
-- Añadir pruebas unitarias y end-to-end.
-- Crear un pipeline de lint, build y despliegue.
+- Incorporar pruebas unitarias y end-to-end.
+- Implementar validaciones adicionales en el backend.
+- Añadir pipelines de integración y despliegue continuo (CI/CD).
 - Incorporar paginación y filtros avanzados.
 - Optimizar imágenes y carga diferida.
+- Mejorar la gestión global del estado de la aplicación.
 
-## Documentación
+## 📚 Documentación técnica
 
-La documentación técnica está disponible como un sitio Docusaurus dentro de `docs/`.
+El proyecto dispone de una carpeta `docs/` destinada a la documentación técnica, desarrollada con Docusaurus.
+
+Para iniciar el entorno de documentación:
 
 ```bash
 npm run docs:install
 npm run docs:start
 ```
 
-Para generar la versión estática:
+Para generar la documentación estática:
 
 ```bash
 npm run docs:build
 ```
-
-## Licencia
-
-El backend declara la licencia `ISC` en `back-end/package.json`. Si el repositorio se publica públicamente, conviene documentar una licencia única para todo el proyecto.

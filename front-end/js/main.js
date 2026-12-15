@@ -1,43 +1,41 @@
 // main.js
 
-import { assets } from "./assets.js";
-// DOM selectors
 import {
-  width,
-  body,
-  menuCategoriasContainer,
-  menuCategorias,
-  miniModalCarritoContainer,
-} from "./selectors.js";
-// Rendering functions
+  actualizarContadorPedidos,
+  carrito,
+  estadosPedidosTabla,
+  favoritos,
+  historialPedidos,
+  state,
+} from "./state.js";
+import { dataHombres, dataMujeres, loadProducts } from "./products.js";
+import { initSliderClicks, renderCategoria } from "./events.js";
+import { loadFromLocalStorage, saveToLocalStorage } from "./storage.js";
 import {
+  populateGrid,
   renderCarrito,
+  renderDashboard,
   renderEstadoTabla,
   renderFavoritos,
   renderHistorialPedidos,
-  populateGrid,
-  sincronizarContenedorVacio,
-  renderDashboard,
   renderMiniModalCarrito,
 } from "./render.js";
+
+import { assets } from "./assets.js";
+import { miniModalCarritoContainer } from "./selectors.js";
+
+// DOM selectors
+
+// Rendering functions
+
 // Application state
-import {
-  state,
-  carrito,
-  favoritos,
-  estadosPedidosTabla,
-  historialPedidos,
-  actualizarContadorPedidos,
-} from "./state.js";
 
 // Product data
-import { loadProducts, dataMujeres, dataHombres } from "./products.js";
 
 // Local persistence
-import { loadFromLocalStorage, saveToLocalStorage } from "./storage.js";
 
 // Event handlers
-import { initSliderClicks, renderCategoria } from "./events.js";
+
 /* Initialize the slider */
 function initSlider() {
   const sliderContainer = document.querySelector(".swiper");

@@ -5,11 +5,29 @@ title: Frontend
 
 # Frontend
 
-El frontend no utiliza un framework de componentes. Renderiza HTML existente y contenido dinamico a partir de modulos JavaScript.
+El frontend no utiliza un framework de componentes. HTML, CSS y módulos JavaScript trabajan sobre el DOM existente.
 
-## Carga del catalogo
+## Entrada de la aplicación
 
-`loadProducts()` consulta la API publicada y clasifica los productos por género y categoría. Los resultados se almacenan en `localStorage` durante un año.
+`index.html` carga `styles/main.css` y `js/main.js` como módulo. Los scripts de Swiper y html2pdf se cargan desde CDN.
+
+## Módulos JavaScript
+
+- `main.js`: carga inicial, recursos, categorías, slider y grillas.
+- `assets.js`: mapa de recursos visuales centralizado.
+- `events.js`: eventos de navegación, búsqueda, favoritos, carrito, perfil y facturas.
+- `products.js`: descarga y clasificación del catálogo.
+- `render.js`: renderizado dinámico de componentes y estados.
+- `selectors.js`: referencias centralizadas a elementos del DOM.
+- `state.js`: estado en memoria de usuarios, carrito, favoritos y pedidos.
+- `storage.js`: persistencia de estado y sus claves de `localStorage`.
+- `utils.js`: utilidades generales para modales, capas laterales y controles.
+
+## Catálogo y caché
+
+`loadProducts()` consulta `/api/products-with-images`. Los datos se clasifican en los objetos `dataMujeres` y `dataHombres` y se guardan con las claves `products_cache` y `products_cache_time`.
+
+La caché de productos es válida durante un año. Si vence o no existe, se vuelve a consultar la API.
 
 ```javascript
 const API_URL =
@@ -18,11 +36,28 @@ const API_URL =
 
 ## Estado
 
-El estado se conserva en claves de `localStorage` para carrito, favoritos, pedidos, estados de pedidos y usuario activo.
+Además del caché de productos, `storage.js` conserva estas claves:
+
+- `tienda_carrito`
+- `tienda_favoritos`
+- `tienda_historial`
+- `tienda_estados_pedidos`
+- `tienda_usuario_activo`
 
 Antes de pruebas nuevas se pueden eliminar estos datos desde las herramientas de desarrollo del navegador.
 
-## Librerias
+## CSS modular
+
+`styles/main.css` importa hojas organizadas por propósito:
+
+- `base/`: reset, variables, tipografía y scrollbar.
+- `components/`: botones, tarjetas, formularios, inputs, modales y tablas.
+- `layout/`: encabezado, contenido principal y pie de página.
+- `sections/`: catálogo, carrito, búsqueda, perfil, compra, factura y demás vistas.
+- `auth/`: login, registro y perfil.
+- `utilities/`: animaciones y clases auxiliares.
+
+## Librerías
 
 - **Swiper**: slider de productos destacados.
 - **html2pdf.js**: generacion y descarga de facturas.

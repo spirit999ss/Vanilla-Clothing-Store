@@ -18,6 +18,19 @@ Todas las respuestas son JSON excepto las rutas que indican texto plano.
 | `GET` | `/api/multiple-candidates` | Detecta productos con candidatos de imagen duplicados. |
 | `POST` | `/api/migrate-image-urls` | Migra referencias de imagenes a Firestore. |
 
+## Parametros de migracion
+
+`GET /api/multiple-candidates` acepta `autoResolveDuplicates=true` para incluir coincidencias resueltas automáticamente.
+
+`POST /api/migrate-image-urls` acepta:
+
+| Parametro | Valor por defecto | Descripcion |
+| --- | --- | --- |
+| `dryRun` | `true` | No modifica Firestore cuando es `true`. |
+| `removeImageUrl` | `true` | Elimina el campo anterior `imageUrl` al actualizar. |
+| `force` | `false` | Procesa también registros que ya tienen `image.publicId`. |
+| `autoResolveDuplicates` | `false` | Permite resolver candidatos duplicados por prefijo de documento. |
+
 ## Productos
 
 Ejemplo:

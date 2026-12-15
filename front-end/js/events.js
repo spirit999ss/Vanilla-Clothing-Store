@@ -1,80 +1,14 @@
 /* ==============================
    EVENTS
 ============================== */
+
 import {
   abrirCapaLateral,
   cerrarCapaLateral,
   crearCapaLateralConExit,
-  deleteProducto,
   exitGenerico,
   hiddenCategorias,
 } from "./utils.js";
-import {
-  accesoriosHombreContainer,
-  accesoriosMujerContainer,
-  blusasMujerContainer,
-  body,
-  btnActivoFijo,
-  btnBuscarContainer,
-  btnCategoriaHombre,
-  btnCategoriaMujer,
-  btnDescargarFactura,
-  btnHistorial,
-  btnPaypal,
-  btnPrev,
-  btnTablaPedido,
-  btnTarjetasPago,
-  btnVisaMastercard,
-  btnsPerfil,
-  buscarContainer,
-  buscarInputBtn,
-  camisasHombreContainer,
-  carritoContainer,
-  carritoLateral,
-  carritoLogo,
-  categoriasMenuLateralWrapper,
-  conjuntosHombreContainer,
-  conjuntosMujerContainer,
-  containers,
-  contenedoresPerfil,
-  editarPerfil,
-  encabezadoPedidoContainer,
-  faldasMujerContainer,
-  favoritoLateral,
-  favoritosContainer,
-  favoritosLogo,
-  formPaypal,
-  formTarjeta,
-  gorrasHombreContainer,
-  header,
-  iconoLogin,
-  imgVolver,
-  inputBuscar,
-  logInLateral,
-  logInLogo,
-  loginContainer,
-  menuBtn,
-  menuBtnContainer,
-  menuCategorias,
-  menuCategoriasContainer,
-  miniModalCarrito,
-  miniModalCarritoContainer,
-  modalComprarContainer,
-  mostrarMensajeVacio,
-  opcionesLoginContainer,
-  pantalonesHombreContainer,
-  pantalonesMujerContainer,
-  perfilContainer,
-  slider,
-  sliderContainer,
-  swiperPagination,
-  tablaEstadosPedidosContainer,
-  toggleBtnHombre,
-  toggleBtnMujer,
-  vestidosMujerContainer,
-  width,
-  zapatosHombreContainer,
-} from "./selectors.js";
 import {
   aplicarAnimacionLetras,
   calcularAnchoCapaLateral,
@@ -98,6 +32,55 @@ import {
   sincronizarContenedorVacio,
 } from "./render.js";
 import {
+  body,
+  btnActivoFijo,
+  btnBuscarContainer,
+  btnCategoriaHombre,
+  btnCategoriaMujer,
+  btnHistorial,
+  btnPaypal,
+  btnTablaPedido,
+  btnVisaMastercard,
+  btnsPerfil,
+  buscarContainer,
+  buscarInputBtn,
+  carritoContainer,
+  carritoLateral,
+  carritoLogo,
+  categoriasMenuLateralWrapper,
+  containers,
+  contenedoresPerfil,
+  editarPerfil,
+  encabezadoPedidoContainer,
+  favoritoLateral,
+  favoritosContainer,
+  favoritosLogo,
+  formPaypal,
+  formTarjeta,
+  header,
+  iconoLogin,
+  imgVolver,
+  inputBuscar,
+  logInLateral,
+  logInLogo,
+  loginContainer,
+  menuBtn,
+  menuBtnContainer,
+  menuCategorias,
+  menuCategoriasContainer,
+  miniModalCarrito,
+  miniModalCarritoContainer,
+  modalComprarContainer,
+  mostrarMensajeVacio,
+  opcionesLoginContainer,
+  perfilContainer,
+  swiperPagination,
+  tablaEstadosPedidosContainer,
+  toggleBtnHombre,
+  toggleBtnMujer,
+  width,
+} from "./selectors.js";
+import {
   carrito,
   estadosPedidosTabla,
   generarNumeroPedido,
@@ -107,11 +90,12 @@ import {
 import { categorias, dataHombres, dataMujeres } from "./products.js";
 
 import { assets } from "./assets.js";
+import { loadAssets } from "./main.js";
+import { saveToLocalStorage } from "./storage.js";
+
 /* ==============================
   1. IMPORTS
 ============================== */
-import { loadAssets } from "./main.js";
-import { saveToLocalStorage } from "./storage.js";
 
 /* ==============================
   2. VARIABLES GLOBALES
@@ -120,21 +104,12 @@ const formLogIn = document.querySelector(".login-form");
 const mensaje = document.getElementById("mensajeLogin");
 
 const logoMarca = document.querySelector(".logo-marca");
-const nombreUsuario = "Messi Ronaldo";
-const correoUsuario = "messironaldo33663@gmail.com";
-const dineroGastado = 3600.0;
-let pedidosRealizados = 0;
 const containersTienda = document.querySelectorAll(
   ".vestidos-container, .blusas-container, .pantalones-mujer-container, .faldas-container, .conjuntos-mujer-container, .accesorios-mujer-container, .camisas-container, .pantalones-hombre-container, .gorras-container, .zapatos-container, .conjuntos-hombre-container, .accesorios-hombre-container",
 );
-const template = document.querySelector("#factura-template");
 export let facturaContainer = null;
 const eliminarTodoLosProductos = document.querySelector(
   ".eliminarTodoLosProductosContainer",
-);
-const btnVerTarjetas = document.querySelector(".btn-ver-tarjetas");
-const tarjetasGuardadasContainer = document.querySelector(
-  ".tarjeta-guardada-container",
 );
 /* =================================
     Slider
@@ -505,7 +480,7 @@ logInLogo.addEventListener("click", () => {
     sincronizarLogoMarca();
     perfilContainer.classList.remove("activado");
   }
-const exitLogInExiste = document.querySelector(".exitLogIn");
+  const exitLogInExiste = document.querySelector(".exitLogIn");
 
   if (!exitLogInExiste) {
     const exitLogIn = exitGenerico();
@@ -584,7 +559,7 @@ carritoLogo.addEventListener("mouseenter", () => {
       miniModalCarritoContainer.classList.add("activado");
     }
   }
-if (
+  if (
     favoritosContainer.classList.contains("activado") ||
     carritoContainer.classList.contains("activado")
   ) {
@@ -600,7 +575,7 @@ miniModalCarrito.addEventListener("mouseleave", () => {
       miniModalCarrito.classList.remove("activado");
       miniModalCarritoContainer.classList.remove("activado");
     }
-if (
+    if (
       favoritosContainer.classList.contains("activado") ||
       carritoContainer.classList.contains("activado")
     ) {
@@ -1373,7 +1348,7 @@ export async function descargarFacturaPDF() {
 
   const pdfContainer = document.createElement("div");
   pdfContainer.className = "pdf-temp-container";
-pdfContainer.style.background = "#fff";
+  pdfContainer.style.background = "#fff";
 
   facturaContainers.forEach((container, index) => {
     const clone = container.cloneNode(true);
@@ -1832,7 +1807,7 @@ logInLateral.addEventListener("click", () => {
   if (exitLogInLateralExiste) {
     exitLogInLateralExiste.remove();
   }
-const exitLogInExiste = document.querySelector(".exitLogIn");
+  const exitLogInExiste = document.querySelector(".exitLogIn");
 
   if (!exitLogInExiste) {
     const exitLogIn = exitGenerico();

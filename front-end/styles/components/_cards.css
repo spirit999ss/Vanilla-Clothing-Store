@@ -1,0 +1,39 @@
+.tarjeta-guardada {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 300px;
+  height: 180px;
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(72deg, var(--btn-primary-bg));
+  color: white;
+}
+.tarjeta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tarjeta-header span {
+  width: 63px;
+}
+.tarjeta-logo {
+  width: 69px;
+  height: 45px;
+}
+.tarjeta-numero {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+.tarjeta-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+.tarjeta-footer .label {
+  display: block;
+  font-size: 0.6rem;
+  opacity: 0.8;
+}

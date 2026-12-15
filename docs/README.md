@@ -1,43 +1,24 @@
-# Website
+# Documentación Docusaurus
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Esta carpeta contiene la documentación técnica de La Bella y la Bestia.
 
-## Installation
+Desde la raíz del proyecto:
+
+```bash
+npm run docs:install
+npm run docs:start
+npm run docs:build
+```
+
+El sitio local estará disponible en `http://localhost:3000/`.
+
+Desde esta carpeta también pueden ejecutarse directamente:
 
 ```bash
 npm install
-```
-
-**Note**: feel free to use the package manager of your choice.
-
-## Local Development
-
-```bash
-npm run start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-## Build
-
-```bash
+npm start
 npm run build
+npm run serve
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true npm run deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+El contenido fuente está en `docs/` y la salida estática se genera en `build/`.

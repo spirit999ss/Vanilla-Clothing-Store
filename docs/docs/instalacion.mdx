@@ -40,12 +40,23 @@ npx serve . -l 5500
 
 Abre `http://localhost:5500`.
 
+## Ejecutar la entrada modular
+
+La reorganización modular se encuentra en `back-end/src/`. Después de configurar las variables de entorno se puede iniciar con:
+
+```bash
+cd back-end
+node src/server.js
+```
+
+El script `npm start` disponible en `back-end/package.json` continúa ejecutando la entrada histórica `server.js` de la raíz.
+
 ## Ejecutar esta documentacion
 
 ```bash
-cd docs
-npm install
-npm start
+Desde la raíz:
+npm run docs:install
+npm run docs:start
 ```
 
 La documentacion estará disponible en `http://localhost:3000/` y se recargará al modificar los archivos.

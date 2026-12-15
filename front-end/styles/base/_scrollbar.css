@@ -1,0 +1,7 @@
+::-webkit-scrollbar {
+  width: 3.6px;
+  background-color: #f5f5f5;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #bdc3c7;
+}

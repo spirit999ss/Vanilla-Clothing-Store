@@ -1,0 +1,204 @@
+.categorias-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  color: black;
+}
+.categorias-wrapper h2 {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 21px;
+  color: #333;
+  background: #999;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+#categoria-mujer,
+#categoria-hombre {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  flex: 1;
+  height: 100vh;
+}
+#categoria-hombre {
+  flex: 1;
+  height: 10vh;
+}
+.productos-mujer-container,
+.productos-hombre-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: 100vw;
+  height: 100%;
+}
+.productos-mujer,
+.productos-hombre {
+  width: 48vw;
+  height: auto;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.categorias-wrapper h3 {
+  margin: 0;
+  padding: 9px 9px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #222;
+  background-color: var(--btn-primary-bg);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px 6px 0 0;
+  line-height: 1.2;
+}
+.productos-mujer img,
+.productos-hombre img {
+  width: 100%;
+  height: 90%;
+  aspect-ratio: 16 / 9;
+}
+.vestidos-container,
+.blusas-container,
+.pantalones-mujer-container,
+.faldas-container,
+.conjuntos-mujer-container,
+.accesorios-mujer-container,
+.camisas-container,
+.pantalones-hombre-container,
+.gorras-container,
+.zapatos-container,
+.conjuntos-hombre-container,
+.accesorios-hombre-container {
+  position: fixed;
+  top: 63px;
+  left: 0;
+  display: flex;
+  width: 100vw;
+  height: calc(100vh - 63px);
+
+  opacity: 0;
+  visibility: hidden;
+  background-color: var(--color-bg-box);
+  z-index: -9;
+  pointer-events: none;
+
+  transition: var(--transition-out);
+}
+.vestidos-container.activado,
+.blusas-container.activado,
+.pantalones-mujer-container.activado,
+.faldas-container.activado,
+.conjuntos-mujer-container.activado,
+.accesorios-mujer-container.activado,
+.camisas-container.activado,
+.pantalones-hombre-container.activado,
+.gorras-container.activado,
+.zapatos-container.activado,
+.conjuntos-hombre-container.activado,
+.accesorios-hombre-container.activado {
+  opacity: 1;
+  visibility: visible;
+  z-index: 9;
+  pointer-events: auto;
+
+  transition: var(--transition-in);
+}
+.vestidos-grid,
+.blusas-grid,
+.pantalones-mujer-grid,
+.faldas-grid,
+.conjuntos-mujer-grid,
+.accesorios-mujer-grid,
+.camisas-grid,
+.pantalones-hombre-grid,
+.gorras-grid,
+.zapatos-grid,
+.conjuntos-hombre-grid,
+.accesorios-hombre-grid {
+  position: fixed;
+  top: 63px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+
+  width: 100vw;
+  height: calc(100vh - 63px);
+  overflow-y: auto;
+
+  padding-top: 18px;
+
+  padding-bottom: 90px;
+  gap: 12px;
+  cursor: default;
+  background-color: var(--color-bg-box);
+}
+.camisas-grid,
+.pantalones-hombre-grid,
+.gorras-grid,
+.zapatos-grid,
+.conjuntos-hombre-grid,
+.accesorios-hombre-grid {
+  background-color: var(--color-bg-box);
+}
+@media (min-width: 768px) {
+  .vestidos-container.activado,
+  .blusas-container.activado,
+  .pantalones-mujer-container.activado,
+  .faldas-container.activado,
+  .conjuntos-mujer-container.activado,
+  .accesorios-mujer-container.activado,
+  .camisas-container.activado,
+  .pantalones-hombre-container.activado,
+  .gorras-container.activado,
+  .zapatos-container.activado,
+  .conjuntos-hombre-container.activado,
+  .accesorios-hombre-container.activado {
+    top: 120px;
+  }
+  .productos-mujer-container,
+  .productos-hombre-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .productos-mujer,
+  .productos-hombre {
+    width: 30vw;
+  }
+  .vestidos-grid,
+  .blusas-grid,
+  .pantalones-mujer-grid,
+  .faldas-grid,
+  .conjuntos-mujer-grid,
+  .accesorios-mujer-grid,
+  .camisas-grid,
+  .pantalones-hombre-grid,
+  .gorras-grid,
+  .zapatos-grid,
+  .conjuntos-hombre-grid,
+  .accesorios-hombre-grid {
+    top: 120px;
+    padding-bottom: 100px;
+    justify-content: space-around;
+  }
+}
+@media (min-width: 992px) {
+.vestidos-grid,
+  .blusas-grid,
+  .pantalones-mujer-grid,
+  .faldas-grid,
+  .conjuntos-mujer-grid,
+  .accesorios-mujer-grid,
+  .camisas-grid,
+  .pantalones-hombre-grid,
+  .gorras-grid,
+  .zapatos-grid,
+  .conjuntos-hombre-grid,
+  .accesorios-hombre-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

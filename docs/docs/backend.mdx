@@ -5,7 +5,37 @@ title: Backend
 
 # Backend
 
-El servidor Express permite consultar los datos de Firebase, generar URLs de Cloudinary y migrar referencias antiguas de imagenes.
+El backend usa Express 5 y está organizado en módulos bajo `back-end/src/`.
+
+## Flujo de una solicitud
+
+```text
+HTTP
+  -> routes
+  -> controllers
+  -> services
+  -> config Firebase/Cloudinary
+  -> respuesta JSON
+```
+
+`app.js` configura CORS y JSON, monta el router principal en `/api` y expone `GET /`.
+
+## Organización modular
+
+| Carpeta | Contenido |
+| --- | --- |
+| `config/` | Lectura del entorno, CORS y conexiones a Firebase y Cloudinary. |
+| `routes/` | Rutas de productos, imágenes y migración. |
+| `controllers/` | Adaptadores HTTP que llaman a los servicios. |
+| `services/` | Consultas a Firestore, recursos de Cloudinary y proceso de migración. |
+| `matcher/` | Comparación de nombres y resolución de coincidencias de imágenes. |
+| `utils/` | Construcción de URLs y normalización de claves de producto. |
+
+## Entradas del servidor
+
+- `src/server.js` inicia la aplicación modular importando `src/app.js`.
+- `server.js` en la raíz de `back-end/` contiene una implementación monolítica histórica.
+- `npm start` ejecuta `node server.js`, por lo que inicia actualmente la entrada ubicada en la raíz.
 
 ## Configuracion
 

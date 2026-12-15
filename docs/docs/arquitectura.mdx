@@ -5,35 +5,69 @@ title: Arquitectura
 
 # Arquitectura
 
-El proyecto tiene una arquitectura de dos capas con estado local en el navegador.
+El proyecto mantiene una arquitectura separada en frontend, backend y documentación. La responsabilidad se distribuye en módulos para facilitar el mantenimiento y evitar concentrar toda la lógica en archivos únicos.
 
 ```text
 Navegador
-  |
-  |-- HTML y CSS
-  |-- Modulos JavaScript ES
-  |-- Estado y persistencia localStorage
-  |
-  +--> API Express
-         |
-         |-- Firebase Firestore
-         +-- Cloudinary
+├── index.html
+├── styles/main.css
+│   └── módulos CSS importados por categorías
+└── js/
+    ├── main.js
+    ├── assets.js
+    ├── events.js
+    ├── products.js
+    ├── render.js
+    ├── selectors.js
+    ├── state.js
+    ├── storage.js
+    └── utils.js
+          |
+          v
+API Express (/api)
+├── routes/
+├── controllers/
+├── services/
+├── matcher/
+├── utils/
+└── config/
+          |
+          ├── Firebase Firestore
+          └── Cloudinary
 ```
 
-## Frontend
+## Frontend modular
 
-La interfaz está organizada en modulos independientes:
+La capa de presentación no utiliza un framework. Los módulos JavaScript se comunican mediante importaciones ES y mantienen responsabilidades separadas:
 
-- `assets.js`: recursos de interfaz y textos alternativos.
-- `events.js`: eventos y acciones del usuario.
-- `main.js`: inicializacion de la aplicacion.
-- `products.js`: carga y clasificacion del catalogo.
-- `render.js`: renderizado dinamico del DOM.
-- `selectors.js`: referencias centralizadas a elementos HTML.
-- `state.js`: estado de usuario, carrito, favoritos y pedidos.
-- `storage.js`: lectura y escritura de `localStorage`.
-- `utils.js`: funciones reutilizables.
+| Archivo | Responsabilidad |
+| --- | --- |
+| `main.js` | Inicializa la aplicación, carga productos y activa el renderizado inicial. |
+| `assets.js` | Centraliza URLs y textos alternativos de imágenes de Cloudinary. |
+| `events.js` | Gestiona navegación, interacción, autenticación simulada y pedidos. |
+| `products.js` | Consume la API y organiza el catálogo por género y categoría. |
+| `render.js` | Construye dinámicamente productos, modales, perfil, carrito y pedidos. |
+| `selectors.js` | Reúne las referencias principales a elementos del DOM. |
+| `state.js` | Contiene carrito, favoritos, pedidos y estado de usuarios simulados. |
+| `storage.js` | Guarda y restaura el estado mediante `localStorage`. |
+| `utils.js` | Ofrece funciones generales, controles y operaciones reutilizables. |
 
-## Backend
+Los estilos también están divididos. `styles/main.css` actúa como punto de entrada e importa archivos de `base`, `components`, `layout`, `sections` y `auth`.
 
-`server.js` configura Express, CORS, Firebase Admin, Cloudinary y las rutas de consulta y migracion de imagenes.
+## Backend modular
+
+La aplicación Express se organiza en capas:
+
+| Carpeta o archivo | Responsabilidad |
+| --- | --- |
+| `src/app.js` | Configura Express, CORS, JSON y el montaje de `/api`. |
+| `src/server.js` | Punto de inicio de la aplicación modular y escucha del puerto. |
+| `src/config/` | Entorno, CORS, Firebase Admin y Cloudinary. |
+| `src/routes/` | Asigna cada endpoint a su controlador. |
+| `src/controllers/` | Recibe las solicitudes HTTP y produce las respuestas. |
+| `src/services/` | Implementa acceso a Firestore, Cloudinary y migración. |
+| `src/matcher/` | Busca coincidencias entre productos e imágenes. |
+| `src/utils/` | Genera URLs normalizadas y claves de imagen. |
+| `server.js` | Entrada histórica monolítica situada en la raíz de `back-end/`. |
+
+Actualmente `package.json` de `back-end/` ejecuta `node server.js`, por lo que la entrada histórica en la raíz puede seguir activa mientras se valida la entrada modular `src/server.js`.

@@ -1,0 +1,387 @@
+/* ============================
+   FACTURA ECOMMERCE
+============================ */
+
+.facturas-modal {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  background: #f8f9fa;
+  color: black;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  z-index: 999;
+}
+.facturas-modal.activado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+  overflow-y: auto;
+}
+.facturas-modal.multi-pagina {
+  gap: 20px;
+  padding: 20px 0;
+}
+.factura-container {
+  width: 794px;
+  max-width: 794px;
+  min-height: 1123px;
+  height: 1123px;
+
+  margin: 0 auto 24px;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.facturas-modal.multi-pagina .factura-container {
+  height: auto;
+}
+.factura-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 40px 48px;
+  box-sizing: border-box;
+  position: relative;
+}
+.exit-factura {
+  position: fixed;
+  top: 15px;
+  right: 1.8em;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  z-index: 10000;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.exit-factura:hover {
+  transform: rotate(90deg);
+  background-color: white;
+}
+.exit-factura.activado {
+  display: flex;
+}
+.exit-factura img {
+  width: 70%;
+  height: 70%;
+  background-color: transparent;
+}
+.facturas-modal.multi-pagina .exit-factura {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+}
+/* ============================
+    Factura HEADER
+============================ */
+
+.factura-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: auto;
+}
+.logo-factura {
+  width: 63px;
+  transform: scaleX(-1);
+}
+.empresa-info {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+.empresa-info div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 410px;
+  margin-left: auto;
+  margin-top: 1em;
+}
+.empresa-info h3 {
+  margin: 5px 0;
+  font-size: 27px;
+  margin-top: 1em;
+}
+.empresa-info p strong {
+  font-weight: 600;
+  color: #95a5a6;
+}
+.empresa-info p {
+  font-size: NA14px;
+  padding: 3.6px;
+  color: #95a5a6;
+  gap: 5px;
+}
+/* ============================
+  DATOS FACTURA
+============================ */
+
+.datos-factura {
+  width: 100%;
+  margin-top: 1.8em;
+  margin-bottom: 0px;
+}
+.datos-factura h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.datos-factura p strong {
+  font-weight: 600;
+}
+.datos-factura p {
+  font-size: 14px;
+  margin: 4px;
+}
+.precio-final {
+  margin-top: 18px;
+  font-weight: 900;
+  font-size: 16px;
+}
+.precioFinalPortada {
+  font-size: 18px;
+  margin-left: 10px;
+  font-weight: bold;
+  color: var(--active-accent);
+}
+/* ============================
+   DESTINATARIO
+============================ */
+
+.destinatario {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin: 15px 0;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+.destinatario h3 {
+  margin-top: 10px;
+  padding: 9px;
+  text-align: center;
+}
+.destinatario p {
+  font-size: 14px;
+  margin: 3px 0;
+  color: #555;
+}
+/* ============================
+   TABLA FACTURA
+============================ */
+
+.tabla-factura {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  table-layout: fixed;
+}
+.tabla-factura th {
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 2px solid #eaeaea;
+  background-color: var(--color-bg-box2);
+}
+.tabla-factura td {
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+  padding: 6px;
+  text-align: center;
+}
+.tabla-factura tbody tr:hover {
+  background: #fafafa;
+}
+.tabla-factura tbody tr {
+  display: table-row;
+  width: 100%;
+}
+#factura-productos {
+  width: 100%;
+}
+#factura-productos tr {
+  background-color: var(--color-bg-box);
+}
+/* ============================
+   TOTALES
+============================ */
+
+.totales-factura {
+  width: 270px;
+  margin-left: auto;
+  margin-top: 25px;
+}
+.totales-factura p {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #dcdcdc;
+}
+.totales-factura .total-final {
+  border-top: 2px solid #000;
+  border-bottom: none;
+  padding-top: 12px;
+  font-weight: bold;
+}
+/* ============================
+   DETALLES DE PAGO
+============================ */
+
+.detalles-pago {
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid #000;
+}
+.detalles-pago h3 {
+  margin-bottom: 10px;
+}
+.detalles-pago p span:first-child {
+  font-weight: 600;
+}
+.btn-descargar-factura-container {
+  position: fixed;
+  bottom: 15px;
+  right: 2.7em;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  background-color: transparent;
+  cursor: pointer;
+}
+.btn-descargar-factura-container.activado {
+  display: flex;
+}
+.btn-descargar-factura {
+  padding: 15px 12px;
+  border-radius: 6px;
+  background-color: var(--active-accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pdf-temp-container {
+  width: 794px;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+.pdf-temp-container .factura-container {
+  width: 794px;
+  max-width: 794px;
+
+  min-height: 1121px;
+  height: 1121px;
+
+  margin: 0;
+  box-shadow: none;
+}
+/* ============================
+   CLASES PARA CONTROLAR VISIBILIDAD
+============================ */
+
+.pagina-1-only {
+  display: block;
+}
+.ultima-pagina-only {
+  display: none;
+}
+.factura-wrapper:not([data-pagina="1"]) .pagina-1-only {
+  display: none;
+}
+.factura-wrapper[data-es-ultima="true"] .ultima-pagina-only {
+  display: block;
+}
+.pagina-numero {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 100%;
+  gap: 3px;
+  margin-right: 20px;
+  font-size: 12px;
+  color: #333;
+  font-style: italic;
+}
+/* ============================
+   PARA IMPRESIÓN
+============================ */
+
+@media print {
+  .facturas-modal {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    background: white;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .factura-container {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .factura-wrapper {
+    min-height: auto;
+    height: auto;
+  }
+
+  .exit-factura,
+  .btn-descargar-factura-container {
+    display: none;
+  }
+
+  .pagina-1-only,
+  .ultima-pagina-only {
+    display: block;
+  }
+
+  .pagina-numero {
+    display: none;
+  }
+
+  .tabla-factura {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .tabla-factura tbody {
+    max-height: none;
+    display: table-row-group;
+  }
+}
+@media (min-width: 768px) {
+  /* ============================
+   FACTURA ECOMMERCE
+============================ */
+  .empresa-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+}

@@ -2,15 +2,7 @@
    SELECTORS - DOM REFERENCES
    ============================================ */
 
-/**
- * Module: selectors.js
- * Description: Centralizes all DOM element references.
- * Exports: Variables that reference HTML elements
- */
-
-/* ============================================
-   SECTION 1: GLOBAL VARIABLES
-   ============================================ */
+/*  GLOBAL VARIABLES*/
 
 /** Dynamically updated window width */
 export let width = window.innerWidth;
